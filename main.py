@@ -1,8 +1,9 @@
 """Entry: one packet, one genius noodle upgrade (one sentence, <=160).
 
-Brief wants the single best upgrade in mouth-watering words; the
-entry names one technique (toast in chili crisp, seasoning last)
-with a concrete payoff: fried, not boiled.
+The brief asks for the single best upgrade in mouth-watering
+words. My pick is one technique with a concrete payoff: toast
+the crushed noodles in chili crisp, keep the seasoning for
+last, and every strand tastes fried instead of boiled.
 """
 from pathlib import Path
 
@@ -16,6 +17,7 @@ MAX_CHARS = 160
 
 
 def validate(text: str) -> str:
+    """Check the one-sentence, one-line, length-capped brief."""
     if "\n" in text:
         raise ValueError("entry must be one line")
     if len(text) > MAX_CHARS:
@@ -31,7 +33,7 @@ def main() -> None:
     final = validate(ENTRY)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(final + "\n", encoding="utf-8")
-    print(f"noodle-upgrade ready final v4 ({len(final)} chars): {final}")
+    print(f"noodle-upgrade ready final ({len(final)} chars): {final}")
 
 
 if __name__ == "__main__":
